@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Accurate domination in P-coronas and projective planes"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  Cyman, Henning and Topp asked in 2019 whether the accurate domination number of a P-corona of a graph G can
+  exceed the number of vertices of G by more than a constant. This repository has a paper that shows that it can,
+  with examples from projective planes and other configurations of points and lines, and two programs that check the
+  statements on small examples. The paper also has a formula for another kind of corona. Not peer reviewed. The
+  programs and the data are under the MIT License. The paper and the text are under the Creative Commons
+  Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - accurate domination number
+  - dominating set
+  - corona of a graph
+  - symmetric configuration
+  - projective plane
+  - Fano plane

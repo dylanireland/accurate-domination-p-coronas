@@ -1,0 +1,499 @@
+% Accurate domination in P-coronas and projective planes. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Accurate domination in P-coronas and projective planes}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{0.15in}
+\setlength{\evensidemargin}{0.15in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+
+\newcommand{\PP}{\mathcal P}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ga}{\gamma_{\mathrm a}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Accurate domination in P-coronas]{Accurate domination in P-coronas and projective planes}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{05C69, 05B30, 05C76, 51E15}
+\keywords{accurate domination number, dominating set, corona of a graph, symmetric configuration, projective plane, Fano plane}
+
+\begin{document}
+
+\begin{abstract}
+A dominating set $D$ of a graph is accurate if no set of $|D|$ vertices outside $D$ is dominating, and
+$\gamma_{\mathrm a}$ is the smallest size of an accurate dominating set. The P-corona $G\circ\mathcal P$ is built from a
+graph $G$ and partitions $\mathcal P$ of the neighborhoods of its vertices. Cyman, Henning and Topp showed that
+$\gamma_{\mathrm a}(G\circ\mathcal P)\ge|V_G|$ and asked in 2019 if the difference is bounded by a constant. It is not.
+For every symmetric configuration of $n$ points and $n$ lines with $k\ge2$ points on every line, the graph of collinear
+points and the partitions given by the lines satisfy $\gamma_{\mathrm a}(G\circ\mathcal P)=n+k$. Projective planes give
+the largest possible difference: for graphs $G$ with $n$ vertices it is at most $1/2+\sqrt{n-3/4}$, with equality for
+the planes. The Fano plane gives a cubic graph with $28$ vertices and $\gamma_{\mathrm a}=10=|V_G|+3$. The proof is short
+and uses weights and a theorem of K\H{o}nig. We also give a formula for $\gamma_{\mathrm a}$ of the coronas in which every
+vertex $v$ of $G$ is joined to all vertices of a graph $F_v$ with a universal vertex, which was another problem of the
+same paper. It contains a minimum over sets of vertices of $F_v$, and computing its value is NP-hard.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Accurate domination and P-coronas}
+
+All graphs are finite and simple. For a graph $H$ let $V_H$ be its set of vertices, $N_H(v)$ the set of the neighbors of a
+vertex $v$, and $N_H[v]=N_H(v)\cup\{v\}$. A set $D\subseteq V_H$ is \emph{dominating} if every vertex outside $D$ has a
+neighbor in $D$. In other words, $D$ meets $N_H[v]$ for every vertex $v$. A dominating set $D$ is \emph{accurate} if no set
+of $|D|$ vertices in $V_H\setminus D$ is dominating. The \emph{accurate domination number} $\ga(H)$ is the smallest size of
+an accurate dominating set. It was introduced by Kulli and Kattimani \cite{KK}. The set $V_H$ is accurate, so the number
+is always defined. We shall use two simple facts.
+\begin{itemize}
+\item[(F1)] A dominating set that contains $N_H[v]$ for some vertex $v$ is accurate, because no vertex outside of it
+dominates $v$.
+\item[(F2)] Let $2|D|\le|V_H|$. If there is a dominating set $D'$ with $D'\cap D=\emptyset$ and $|D'|\le|D|$, then $D$ is not
+accurate, because we can add vertices outside $D$ to $D'$ until it has $|D|$ elements.
+\end{itemize}
+
+Let $G$ be a graph, and for every vertex $v$ let $\PP(v)$ be a partition of the neighborhood $N_G(v)$ into nonempty sets. Let
+$\PP=\{\PP(v):v\in V_G\}$. The \emph{P-corona} $G\circ\PP$ has the vertices $(v,1)$ for $v\in V_G$ and $(v,A)$ for $v\in V_G$
+and $A\in\PP(v)$. Its edges are
+\[
+  (v,1)(v,A)\ \text{ for } A\in\PP(v),\qquad\text{and}\qquad (v,A)(u,B)\ \text{ for } uv\in E_G,\ u\in A,\ v\in B.
+\]
+These graphs were introduced by Dettlaff, Lema\'nska, Topp and \.Zyli\'nski \cite{DLTZ}. If every $\PP(v)$ has only one part,
+we get the usual corona, in which a new vertex of degree $1$ is attached to every vertex of $G$. If all parts have only one
+element, we get the graph $G$ with every edge subdivided by two new vertices. Figure~\ref{fig:small} shows an example between
+these two extremes.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\coordinate (a) at (0,0.6);
+\coordinate (b) at (1,2.2);
+\coordinate (c) at (2,0.6);
+\draw (a)--(b)--(c)--(a);
+\fill (a) circle (2pt);
+\fill (b) circle (2pt);
+\fill (c) circle (2pt);
+\node[below] at (a) {$a$};
+\node[above] at (b) {$b$};
+\node[below] at (c) {$c$};
+\coordinate (b1) at (7.5,3.2);
+\coordinate (bac) at (7.5,2.3);
+\coordinate (ab) at (6.3,1.6);
+\coordinate (a1) at (5.3,0.8);
+\coordinate (ac) at (6.5,0);
+\coordinate (ca) at (8.5,0);
+\coordinate (c1) at (9.7,0.8);
+\coordinate (cb) at (8.7,1.6);
+\draw (b1)--(bac)--(ab)--(a1)--(ac)--(ca)--(c1)--(cb)--(bac);
+\draw[fill=black] (a1) circle (2.4pt);
+\draw[fill=black] (bac) circle (2.4pt);
+\draw[fill=black] (c1) circle (2.4pt);
+\draw[fill=white] (b1) circle (2.4pt);
+\draw[fill=white] (ab) circle (2.4pt);
+\draw[fill=white] (ac) circle (2.4pt);
+\draw[fill=white] (ca) circle (2.4pt);
+\draw[fill=white] (cb) circle (2.4pt);
+\node[right] at (7.6,3.2) {$(b,1)$};
+\node[right] at (7.7,2.4) {$(b,\{a,c\})$};
+\node[left] at (6.2,1.7) {$(a,\{b\})$};
+\node[left] at (5.2,0.8) {$(a,1)$};
+\node[below] at (6.4,-0.1) {$(a,\{c\})$};
+\node[below] at (8.6,-0.1) {$(c,\{a\})$};
+\node[right] at (9.8,0.8) {$(c,1)$};
+\node[right] at (8.8,1.7) {$(c,\{b\})$};
+\end{tikzpicture}
+\caption{A triangle $G$ and its P-corona for $\PP(a)=\{\{b\},\{c\}\}$, $\PP(b)=\{\{a,c\}\}$, $\PP(c)=\{\{a\},\{b\}\}$. The three
+black vertices form an accurate dominating set: the other five vertices span a graph with four components, so no three of
+them form a dominating set.}\label{fig:small}
+\end{figure}
+
+Cyman, Henning and Topp \cite[Theorem 9]{CHT} proved the bounds
+\begin{equation}\label{eq:bounds}
+  |V_G|\ \le\ \ga(G\circ\PP)\ \le\ |V_G|+\min\Bigl\{\min_{v}|\PP(v)|,\ 1+\min_{A}|A|\Bigr\},
+\end{equation}
+where $v$ runs through the vertices of $G$ and $A$ through all parts of all $\PP(v)$. Both are easy to see. The sets $N[(v,1)]$
+are pairwise disjoint, so every dominating set has at least $|V_G|$ elements. All vertices $(v,1)$ together with the
+closed neighborhood of one vertex form an accurate dominating set by (F1), and its size is one of the numbers on the right.
+Equality holds on the right if $G$ is a cycle and all parts have one element. Then $G\circ\PP$ is a cycle of length $3|V_G|$, and
+its accurate domination number is $|V_G|+2$ \cite[Corollary 12]{CHT}. This is the largest difference that occurs in the
+examples of \cite{CHT}. The paper ends with three problems. The last one \cite[Problem 15]{CHT}, which is Problem 3 in the arXiv
+version, is the following question.
+\begin{quote}
+\emph{Is there an integer $c\ge0$ such that $\ga(G\circ\PP)\le|V_G|+c$ for all graphs $G$ and all families $\PP$ of partitions
+of the neighborhoods of their vertices?}
+\end{quote}
+
+\subsection{Results}\label{sec:results}
+
+We show that there is no such number $c$. The examples come from finite geometry. A \emph{symmetric configuration} $n_k$
+consists of $n$ points and $n$ lines, where every line is a set of $k$ points, every point is on $k$ lines, and two different points
+are together on at most one line. We refer to \cite{DFGMP} for a survey. A projective plane of order $q$ is a symmetric
+configuration with $n=q^2+q+1$ and $k=q+1$. In a plane any two points are on a line. Planes are known for all prime powers $q$.
+
+To a symmetric configuration belongs a graph $G$. Its vertices are the points, and two points are adjacent if there is a line that
+contains both of them. For a point $v$ let $\PP(v)$ consist of the $k$ sets $l\setminus\{v\}$, where $l$ is a line through $v$. Two
+points are on at most one common line, so for $k\ge2$ this is a partition of $N_G(v)$ into $k$ sets with $k-1$ elements. We call
+$G\circ\PP$ the \emph{corona of the configuration}.
+
+\begin{theorem}\label{thm:main}
+Let $k\ge2$. For the graph $G$ and the partitions $\PP$ that belong to a symmetric configuration $n_k$ we have
+$\ga(G\circ\PP)=n+k=|V_G|+k$.
+\end{theorem}
+
+So these pairs attain the upper bound in \eqref{eq:bounds}. For a projective plane of order $q$ the graph $G$ is complete, and we have
+$\ga(G\circ\PP)=|V_G|+q+1$. For $k=2$ the configuration is a polygon or a union of polygons, and
+the theorem contains the case of the cycles mentioned above. There are configurations for every $k$.
+
+\begin{corollary}\label{cor:answer}
+For every $k\ge2$ and every $n\ge2^k-1$ there are a graph $G$ with $n$ vertices and a family $\PP$ of partitions of its neighborhoods
+with $\ga(G\circ\PP)=|V_G|+k$.
+\end{corollary}
+
+If the number of vertices of $G$ is given, projective planes are best possible. Let $f(n)$ be the largest value of
+$\ga(G\circ\PP)-|V_G|$ for all graphs $G$ with $n$ vertices and all families $\PP$.
+
+\begin{corollary}\label{cor:size}
+\textup{(a)} We have $f(n)\le\frac12\bigl(1+\sqrt{4n-3}\bigr)$ for every $n\ge1$. Equality holds if $n=q^2+q+1$ and there is a projective
+plane of order $q$, and then $f(n)=q+1$.
+
+\textup{(b)} We have $f(n)\ge q+1$ for every prime power $q$ with $2q^2+2q+1\le n$.
+\end{corollary}
+
+By (a), (b) and the prime number theorem we have $\limsup f(n)/\sqrt n=1$ and $\liminf f(n)/\sqrt n\ge1/\sqrt2$ for $n\to\infty$. So the
+largest possible difference grows like the square root of the number of vertices of $G$.
+
+The smallest projective plane is the Fano plane with $n=7$ and $k=3$, see Figure~\ref{fig:fano}. Its corona is a graph with $28$
+vertices of degree $3$, and the accurate domination number is $10=7+3$. By Corollary~\ref{cor:size} there is no example with a
+difference of at least $3$ in which $G$ has fewer than $7$ vertices.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.92]
+\coordinate (p1) at (0,0);
+\coordinate (p2) at (4,0);
+\coordinate (p3) at (2,3.4641);
+\coordinate (p4) at (2,0);
+\coordinate (p5) at (3,1.7321);
+\coordinate (p0) at (1,1.7321);
+\coordinate (p6) at (2,1.1547);
+\draw (p1)--(p2)--(p3)--(p1);
+\draw (p1)--(p5);
+\draw (p2)--(p0);
+\draw (p3)--(p4);
+\draw (p6) circle (1.1547);
+\foreach \p in {0,1,2,3,4,5,6} \fill (p\p) circle (2.4pt);
+\node[below left] at (p1) {$1$};
+\node[below right] at (p2) {$2$};
+\node[above] at (p3) {$3$};
+\node[below] at (p4) {$4$};
+\node[right] at (3.08,1.8) {$5$};
+\node[left] at (0.92,1.8) {$0$};
+\node at (2.24,1.52) {$6$};
+\begin{scope}[shift={(9.4,1.6)},scale=0.94]
+\foreach \p in {0,1,2,3,4,5,6}
+{
+\coordinate (v\p) at ({90-\p*51.4286}:3.2);
+\coordinate (r\p) at ({75-\p*51.4286}:2.5);
+\coordinate (l\p) at ({105-\p*51.4286}:2.5);
+\coordinate (i\p) at ({218.5714-\p*51.4286}:1.85);
+\draw (v\p)--(r\p);
+\draw (v\p)--(l\p);
+\draw (v\p)--(i\p);
+}
+\draw (r1)--(l2)--(i4)--(r1);
+\draw (r2)--(l3)--(i5)--(r2);
+\draw (r3)--(l4)--(i6)--(r3);
+\draw (r4)--(l5)--(i0)--(r4);
+\draw (r5)--(l6)--(i1)--(r5);
+\draw (r6)--(l0)--(i2)--(r6);
+\draw (r0)--(l1)--(i3)--(r0);
+\foreach \p in {0,1,2,3,4,5,6}
+{
+\draw[fill=black] (v\p) circle (2.6pt);
+\draw[fill=white] (r\p) circle (2.6pt);
+\draw[fill=white] (l\p) circle (2.6pt);
+\draw[fill=white] (i\p) circle (2.6pt);
+\node at ({90-\p*51.4286}:3.55) {$\p$};
+}
+\draw[fill=black] (r0) circle (2.6pt);
+\draw[fill=black] (l0) circle (2.6pt);
+\draw[fill=black] (i0) circle (2.6pt);
+\end{scope}
+\end{tikzpicture}
+\caption{The Fano plane with the lines $\{s+1,s+2,s+4\}$ modulo $7$, and its corona. The outer vertices are the seven points. Every
+line has become a triangle, and each of its three vertices is joined to one point of the line. The black vertices, all
+points and the three neighbors of the point $0$, form an accurate dominating set with $10$ elements. No accurate dominating set
+has fewer elements.}\label{fig:fano}
+\end{figure}
+
+The second result is about another kind of corona. Let $\FF=\{F_v:v\in V_G\}$ be a family of nonempty graphs. The graph $G\circ\FF$
+consists of $G$ and disjoint copies of all graphs $F_v$, where every vertex $v$ of $G$ is joined to all vertices of the copy of $F_v$. A
+vertex of a graph is \emph{universal} if it is adjacent to all other vertices. If some $F_v$ has no universal vertex, then
+$\ga(G\circ\FF)=|V_G|$ \cite[Theorem 7]{CHT}. For the other case the authors ask in \cite[Problem 13]{CHT} for a formula that depends
+only on the family $\FF$. In Section~\ref{sec:formula} we define a number $m(F)$ for every graph $F$ with a universal vertex, and prove
+the following.
+
+\begin{theorem}\label{thm:formula}
+Let $G$ be a graph with at least two vertices, and let every $F_v$ have a universal vertex. Then
+$\ga(G\circ\FF)=|V_G|-1+\min_{v\in V_G}m(F_v)$.
+\end{theorem}
+
+The number $m(F)$ is defined by a minimum over sets of vertices of $F$. This can hardly be avoided, because computing
+$\ga(G\circ\FF)$ is NP-hard even if $G$ has only two vertices.
+
+\section{The corona of a configuration}\label{sec:corona}
+
+From now on let a symmetric configuration $n_k$ with $k\ge2$ be given. Let $V$ be its set of points, let $G$ and $\PP$ be the graph and
+the partitions that belong to it, and let $H=G\circ\PP$. A \emph{flag} is a pair $(v,l)$ of a point $v$ and a line $l$ through $v$. There
+are $nk$ flags. We write $v$ for the vertex $(v,1)$ of $H$ and $(v,l)$ for the vertex $(v,l\setminus\{v\})$. So the vertices of $H$ are
+the points and the flags. We say that $(v,l)$ is a flag \emph{at} the point $v$ and a flag \emph{on} the line $l$.
+
+\begin{lemma}\label{lem:structure}
+\textup{(i)} The neighbors of a point $v$ in $H$ are the $k$ flags at $v$. The neighbors of a flag $(v,l)$ are the point $v$ and the
+other $k-1$ flags on $l$.
+
+\textup{(ii)} Let $Y$ be a set of points and $\Phi$ a set of flags. The set $Y\cup\Phi$ is dominating in $H$ if and only if
+\begin{itemize}
+\item[(D1)] there is a flag in $\Phi$ at every point outside $Y$, and
+\item[(D2)] every line without a flag in $\Phi$ is contained in $Y$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) The neighbors of the point $v$ are clear from the definition. Two flags $(v,l)$ and $(u,l')$ are adjacent if and only if $u$ and $v$
+are different points, $u\in l$ and $v\in l'$. Then both points are on both lines, and so $l=l'$. Conversely, two different flags on
+the same line are adjacent.
+
+(ii) By (i) a point is dominated by $Y\cup\Phi$ if and only if it is in $Y$ or there is a flag in $\Phi$ at this point. A flag $(v,l)$ is
+dominated if and only if $v\in Y$ or there is a flag in $\Phi$ on $l$. This holds for all flags on $l$ if and only if there is a flag in
+$\Phi$ on $l$ or all points of $l$ are in $Y$.
+\end{proof}
+
+So $H$ consists of $n$ complete graphs with $k$ vertices, one for every line, and of the $n$ points, which are joined to their flags. All
+vertices have degree $k$, and $|V_H|=n(k+1)$.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+All points together with the $k$ flags at one point form an accurate dominating set by (F1). It has $n+k$ elements. For the lower
+bound let $D=Y\cup\Phi$ be a dominating set with $|D|\le n+k-1$, where $Y$ is a set of points and $\Phi$ a set of flags. We shall find
+a dominating set $D'$ with $D'\cap D=\emptyset$ and $|D'|\le|D|$. Since
+\[
+  |V_H|-2|D|\ \ge\ n(k+1)-2(n+k-1)\ =\ (n-2)(k-1)\ \ge\ 0,
+\]
+it follows from (F2) that $D$ is not accurate, and this proves the theorem.
+
+Let $X=V\setminus Y$. For a point $p$ let $\varphi(p)$ be the number of flags in $\Phi$ at $p$, and for a line $l$ let $\varphi(l)$ be the
+number of flags in $\Phi$ on $l$. By (D1) we have $\varphi(p)\ge1$ for all $p\in X$. Hence $|\Phi|\ge|X|$ and $|D|\ge n$. Let $e=|D|-n$.
+Then $0\le e\le k-1$ and $|\Phi|=|X|+e$, and counting the flags in $\Phi$ by their points gives
+\begin{equation}\label{eq:excess}
+  \sum_{p\in X}\bigl(\varphi(p)-1\bigr)+\sum_{p\in Y}\varphi(p)=e .
+\end{equation}
+No term in these sums is negative. In particular $\varphi(p)\le e\le k-1$ for all $p\in Y$.
+
+\begin{lemma}\label{lem:matching}
+There is a set $M$ of flags outside $\Phi$ with $|M|\ge n-e/(k-1)$ such that no two flags in $M$ have the same point or the same line.
+\end{lemma}
+
+\begin{proof}
+Let $B$ be the bipartite graph whose vertices are the points and the lines and whose edges are the flags outside $\Phi$: the flag $(p,l)$
+joins $p$ and $l$. We look for a matching in $B$. Give the edge $(p,l)$ the weight $1/k$ if $p\in Y$, and the weight $1/(k-1)$ if
+$p\in X$. We claim that the weights of the edges at any vertex of $B$ add up to at most $1$. A point in $Y$ has at most $k$ edges of weight
+$1/k$. A point in $X$ has at most $k-1$ edges by (D1). A line $l$ with $\varphi(l)\ge1$ has at most $k-1$ edges, and none of them has a
+weight above $1/(k-1)$. A line $l$ with $\varphi(l)=0$ is contained in $Y$ by (D2), so it has $k$ edges of weight $1/k$. This proves the
+claim.
+
+By K\H{o}nig's theorem \cite[Section 2.1]{Diestel} there are a matching $M$ in $B$ and a set $C$ of $|M|$ vertices of $B$ such that every
+edge has an end in $C$. By the claim, the sum of all weights is at most $|C|=|M|$. If we add the weights point by point, we get
+\[
+  \sum_{p\in X}\frac{k-\varphi(p)}{k-1}+\sum_{p\in Y}\frac{k-\varphi(p)}{k}
+  \ =\ n-\sum_{p\in X}\frac{\varphi(p)-1}{k-1}-\sum_{p\in Y}\frac{\varphi(p)}{k}\ \ge\ n-\frac e{k-1}
+\]
+for this sum, where the last step is \eqref{eq:excess}.
+\end{proof}
+
+Since $e\le k-1$, the set $M$ has $n$ or $n-1$ elements. We distinguish three cases.
+
+\emph{Case 1: $|M|=n$.} Then $M$ contains a flag at every point and a flag on every line. So $D'=M$ satisfies (D1) and (D2). It is disjoint
+from $D$ and has $n\le|D|$ elements.
+
+\emph{Case 2: $|M|=n-1$, and on the line $l$ without a flag in $M$ there is a flag $f$ outside $\Phi$.} Here $e=k-1$, because otherwise
+Lemma~\ref{lem:matching} gives $|M|=n$. Let $p$ be the point without a flag in $M$. If $p\in X$, let $g=p$. If $p\in Y$, let $g$ be a flag at
+$p$ outside $\Phi$, which exists because $\varphi(p)\le k-1$. Now let $D'=M\cup\{f,g\}$. There is a flag in $D'$ on every line and at every
+point different from $p$, and $p$ is in $D'$ or has a flag in $D'$. So $D'$ is dominating. It is disjoint from $D$ and has at most
+$n+1\le n+e=|D|$ elements.
+
+\emph{Case 3: $|M|=n-1$, and all $k$ flags on the line $l$ without a flag in $M$ belong to $\Phi$.} Again $e=k-1$. Let $T$ be the set of the
+lines without a flag in $\Phi$. Each of the $n-1-|T|$ lines that are not in $T$ and different from $l$ has a flag in $\Phi$. So
+\[
+  |X|+k-1\ =\ |\Phi|\ \ge\ k+(n-1-|T|),\qquad\text{that is,}\qquad |T|\ \ge\ n-|X|\ =\ |Y|.
+\]
+By (D2) all lines in $T$ are contained in $Y$. So the $k|T|$ flags on these lines are among the $k|Y|$ flags at the points of $Y$. It
+follows that $|T|=|Y|$ and that all lines through points of $Y$ belong to $T$. The flags at the points of $Y$ are therefore the edges of a
+$k$-regular bipartite graph with the two sides $Y$ and $T$. Such a graph has a perfect matching \cite[Section 2.1]{Diestel}. This is a set
+$M_1$ of $|Y|$ flags that contains one flag at every point of $Y$ and one flag on every line in $T$. Let $D'=X\cup M_1$. This set has
+$|X|+|Y|=n$ elements. It is disjoint from $D$, because there are no flags in $\Phi$ on the lines in $T$. Condition (D1) holds, because the
+points outside $X$ are those in $Y$. A line without a flag in $M_1$ is not in $T$. So it contains no point of $Y$ and is contained in $X$,
+which is condition (D2). (If $Y$ is empty, then $T$ and $M_1$ are empty too, and $D'$ consists of all points.)
+
+This completes the proof of Theorem~\ref{thm:main}.\qed
+
+\section{The size of the difference}\label{sec:size}
+
+\begin{proof}[Proof of Corollary~\ref{cor:answer}]
+Let the points be the residue classes modulo $n$, and let the lines be the sets $l_s=\{s+2^i:0\le i\le k-1\}$ for $s\in\ZZ_n$. For
+$0\le i,j\le k-1$ and $i\ne j$ the numbers $2^i-2^j$ are different for different pairs $(i,j)$, and their absolute values are at most
+$2^{k-1}-1$. So two of them differ by at most $2^k-2<n$, and they are different from each other and from $0$ modulo $n$ as well. Hence every
+$l_s$ has $k$ elements, and a point $p$ is on the $k$ lines $l_s$ with $s=p-2^j$. If two different points are both on $l_s$, then their
+difference $2^i-2^j$ determines $i$ and $j$, and thus $s$. So two points are on at most one line, and we have a symmetric configuration $n_k$.
+The claim follows from Theorem~\ref{thm:main}.
+\end{proof}
+
+Here $\PP(v)$ consists of the sets $\{v+2^i-2^j:i\ne j\}$ for $j=0,\dots,k-1$. For $k=3$ and $n=7$ this is the Fano plane in
+Figure~\ref{fig:fano}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:size}]
+(a) Let $G$ have $n$ vertices and let $d=\ga(G\circ\PP)-n\ge1$. By \eqref{eq:bounds} every $\PP(v)$ has at least $d$ parts, and every part has
+at least $d-1$ elements. So every vertex of $G$ has at least $d(d-1)$ neighbors, and $n\ge d^2-d+1$. This means $(2d-1)^2\le4n-3$, which is
+the bound. For $n=q^2+q+1$ we have $4n-3=(2q+1)^2$, and the bound is $q+1$. By Theorem~\ref{thm:main} it is attained by a projective plane of
+order $q$.
+
+(b) By a theorem of Singer \cite{Singer} there are $q+1$ integers between $0$ and $q^2+q$ whose differences represent every nonzero residue
+class modulo $q^2+q+1$ exactly once. In particular these differences are different integers, and the largest one is at most $q^2+q$. As in
+the proof of Corollary~\ref{cor:answer}, the translates of this set modulo $n$ are the lines of a symmetric configuration $n_{q+1}$ for every
+$n\ge2(q^2+q)+1$. Now apply Theorem~\ref{thm:main}.
+\end{proof}
+
+For $2\le n\le21$ the number $f(n)$ is equal to the integer part of the bound in Corollary~\ref{cor:size}(a). This part is $1$ for $n=2$, where
+the graph $K_2$ gives a path with $4$ vertices and the value $3$. It is $2$, $3$, $4$ and $5$ for $3\le n\le6$, $7\le n\le12$, $13\le n\le20$ and
+$n=21$. In the same way as above, the translates of $\{0,1\}$, $\{0,1,3\}$ and $\{0,1,4,6\}$ modulo $n$ are symmetric configurations for the
+first three ranges, and for $n=21$ there is the plane of order $4$.
+
+\section{Coronas with a graph at every vertex}\label{sec:formula}
+
+Let $F$ be a graph with a universal vertex. Let $F^+$ be the graph that consists of $F$ and one more vertex, which is joined to all vertices
+of $F$. Let $m(F)$ be the smallest size of a nonempty set $D$ of vertices of $F^+$ with the following property:
+\begin{equation}\label{eq:property}
+  \text{every dominating set of $F^+$ that is disjoint from $D$ has more than $|D|$ elements.}
+\end{equation}
+The set of all vertices of $F^+$ has this property, so $m(F)\le|V_F|+1$. A universal vertex of $F^+$ is a dominating set with one element. So a
+set $D$ with property \eqref{eq:property} contains all universal vertices of $F^+$. These are the new vertex and the $u\ge1$ universal
+vertices of $F$. In particular $D$ is dominating, and $m(F)\ge u+1\ge2$. If we write $D$ as the set of all universal vertices and a set $A$ of
+other vertices, the definition becomes
+\begin{equation}\label{eq:m}
+  m(F)=u+1+\min_A|A| .
+\end{equation}
+Here $A$ runs through those sets of non-universal vertices of $F$ for which $F$ has no dominating set with at most $u+1+|A|$ elements
+that avoids $A$ and all universal vertices.
+
+\begin{proof}[Proof of Theorem~\ref{thm:formula}]
+Let $n=|V_G|\ge2$ and $m=\min_vm(F_v)$. For $v\in V_G$ let $H_v$ be the subgraph of $G\circ\FF$ that is spanned by $v$ and the copy of $F_v$. It
+is a copy of $F_v^+$. For a set $D$ of vertices of $G\circ\FF$ let $D_v$ be the part of $D$ in $H_v$. The vertices in the copy of $F_v$ have
+no neighbors outside $H_v$, and they are all adjacent to $v$. Hence $D$ is dominating in $G\circ\FF$ if and only if every $D_v$ is dominating in
+$H_v$.
+
+Choose $v$ with $m(F_v)=m$, let $D_v$ be a set with $m$ elements and property \eqref{eq:property} in $H_v$, and let $D_w=\{w\}$ for all other
+vertices $w$ of $G$. Together these sets form a dominating set $D$ with $n-1+m$ elements. A dominating set of $G\circ\FF$ that is disjoint
+from $D$ has more than $m$ elements in $H_v$ and at least one element in every other $H_w$, so it has more than $|D|$ elements. Hence $D$ is
+accurate, and $\ga(G\circ\FF)\le n-1+m$.
+
+Now let $D$ be a dominating set with $|D|\le n-2+m$. Every $D_v$ has at least one element, so $|D_v|\le m-1<m(F_v)$ for all $v$. By the
+definition of $m(F_v)$ there is a dominating set of $H_v$ that is disjoint from $D_v$ and has at most $|D_v|$ elements. Together these sets form a
+dominating set of $G\circ\FF$ that is disjoint from $D$ and has at most $|D|$ elements. Every $H_v$ has $|V_{F_v}|+1\ge m(F_v)\ge m$
+vertices, so $G\circ\FF$ has at least $nm$ vertices, and $nm-2|D|\ge nm-2(n-2+m)=(n-2)(m-2)\ge0$. By (F2) the set $D$ is not accurate.
+\end{proof}
+
+If $G$ has only one vertex $v$, then $G\circ\FF=F_v^+$. A dominating set $D$ of a graph with $h$ vertices is accurate if and only if $2|D|>h$ or
+every dominating set that is disjoint from $D$ has more than $|D|$ elements. Hence $\ga(F^+)=\min\{m(F),\lfloor h/2\rfloor+1\}$ with
+$h=|V_F|+1$.
+
+If $x$ is a vertex of $F$ with the smallest degree $\delta(F)$, then the closed neighborhood of $x$ in $F^+$ has property \eqref{eq:property}. So
+we have
+\begin{equation}\label{eq:mbounds}
+  u+1\ \le\ m(F)\ \le\ \delta(F)+2 .
+\end{equation}
+For a complete graph $F$ both bounds are equal to $|V_F|+1$. If $F$ is not complete, then by \eqref{eq:m} we have $m(F)=u+1$ if and only if the
+graph that remains when the universal vertices are deleted from $F$ has no dominating set with at most $u+1$ elements.
+
+An example shows how the minimum in \eqref{eq:m} works. Let $F$ have the vertices $z,c,a_1,a_2,a_3,b_1,b_2$. The vertex $z$ is adjacent to all
+others, and the other edges are $ca_1$, $ca_2$, $ca_3$ and $b_1b_2$. Then $z$ is the only universal vertex, and $u+1=2$. The set $\{c,b_1\}$ is
+dominating and has two elements, so $A=\emptyset$ is not allowed in \eqref{eq:m}. But $A=\{c\}$ is allowed: a dominating set that avoids $z$
+and $c$ contains $a_1$, $a_2$, $a_3$ and one of $b_1$ and $b_2$, which are $4$ elements, and $u+1+|A|=3$. Thus $m(F)=3$, while the bounds in
+\eqref{eq:mbounds} are $2$ and $4$. If all $F_v$ are copies of this graph and $G$ has at least two vertices, then $\ga(G\circ\FF)=|V_G|+2$.
+
+The formula depends only on the family $\FF$, as the problem asks, but it contains a minimum over sets of vertices. We do not expect a formula that
+can be evaluated quickly. Let $Q$ be a nonempty graph without universal vertices, let $s\ge1$, and let $F$ consist of $Q$ and $s$ further vertices
+that are adjacent to all other vertices. Then $u=s$, and as we saw, $m(F)=s+1$ if and only if $Q$ has no dominating set with at most $s+1$
+elements. To decide whether a graph has a dominating set of a given size is NP-complete \cite[p.~190]{GJ}. So computing $m(F)$ is NP-hard, and by
+Theorem~\ref{thm:formula} the same is true for $\ga(G\circ\FF)$, even if $G$ has only two vertices.
+
+\section{Open questions}\label{sec:open}
+
+For which $n$ is $f(n)$ equal to the integer part of $\frac12(1+\sqrt{4n-3})$, and does $f(n)/\sqrt n$ converge to $1$? The first open case is
+$n=22$. The bound allows the difference $5$, but there is no symmetric configuration $22_5$ \cite[arXiv version, Theorem 5.4]{DFGMP}, and we only know that
+$f(22)$ is $4$ or $5$.
+
+Problem 14 in \cite{CHT} asks for all pairs $(G,\PP)$ with equality on the right side of \eqref{eq:bounds}. By Theorem~\ref{thm:main} all
+symmetric configurations give such pairs, but there are others. Let $G$ be the complete graph on the residue classes modulo $7$, and let
+$\PP(v)$ consist of $\{v+1,v+2\}$, $\{v+3,v+5\}$ and $\{v+4,v+6\}$. A complete search by program shows that the accurate domination number of this
+P-corona is $10=7+3$ too. The graph has girth $6$. So it is not the corona of a configuration, since for $k=3$ such a corona contains triangles.
+
+\section{Programs}\label{sec:programs}
+
+Two Python programs accompany this paper as ancillary files. They need no other packages and run for less than a minute each. The proofs do not
+use them. Only the statement about the example in Section~\ref{sec:open} depends on a computation.
+
+The program \file{verify.py} builds P-coronas from the definition. For the Fano plane it lists all $25176$ dominating sets with at most $9$
+vertices and finds for each of them a disjoint dominating set that is not larger. It does the same for the configuration $8_3$ and for the
+example in Section~\ref{sec:open}. For other planes and configurations it carries out the proof in Section~\ref{sec:proof} step by step for random
+dominating sets. Finally it compares Theorem~\ref{thm:formula} with a search through all sets of vertices for $376$ small coronas. The program
+\file{second\_check.py} shares no code with the first one and tests the same statements with other methods. It also checks the configurations that are used
+in Section~\ref{sec:size}.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{CHT}
+J. Cyman, M. A. Henning, and J. Topp, On accurate domination in graphs, \emph{Discuss. Math. Graph Theory} \textbf{39} (2019),
+615-627. \href{https://doi.org/10.7151/dmgt.2182}{doi:10.7151/dmgt.2182}, \href{https://arxiv.org/abs/1710.03308}{arXiv:1710.03308}.
+
+\bibitem{DFGMP}
+A. A. Davydov, G. Faina, M. Giulietti, S. Marcugini, and F. Pambianco, On constructions and parameters of symmetric configurations
+$v_k$, \emph{Des. Codes Cryptogr.} \textbf{80} (2016), 125-147. \href{https://arxiv.org/abs/1203.0709}{arXiv:1203.0709}.
+
+\bibitem{DLTZ}
+M. Dettlaff, M. Lema\'nska, J. Topp, and P. \.Zyli\'nski, Coronas and domination subdivision number of a graph, \emph{Bull. Malays. Math.
+Sci. Soc.} \textbf{41} (2018), 1717-1724. \href{https://arxiv.org/abs/1603.08779}{arXiv:1603.08779}.
+
+\bibitem{Diestel}
+R. Diestel, \emph{Graph Theory}, 5th edition, Graduate Texts in Mathematics 173, Springer, Berlin, 2017.
+
+\bibitem{GJ}
+M. R. Garey and D. S. Johnson, \emph{Computers and Intractability: A Guide to the Theory of NP-Completeness}, W. H. Freeman, San
+Francisco, 1979.
+
+\bibitem{KK}
+V. R. Kulli and M. B. Kattimani, The accurate domination number of a graph, Technical Report 2000:01, Department of Mathematics, Gulbarga
+University, Gulbarga, 2000.
+
+\bibitem{Singer}
+J. Singer, A theorem in finite projective geometry and some applications to number theory, \emph{Trans. Amer. Math. Soc.} \textbf{43}
+(1938), 377-385. \href{https://doi.org/10.1090/S0002-9947-1938-1501951-4}{doi:10.1090/S0002-9947-1938-1501951-4}.
+
+\end{thebibliography}
+
+\end{document}
