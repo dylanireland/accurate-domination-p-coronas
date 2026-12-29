@@ -72,7 +72,7 @@ random teams. It also compares the formula of the second result with a search th
     python3 second_check.py
 
 This takes about half a minute. It shares no code with the first program and tests the same statements with other methods.
-Both programs run on GitHub after every change. The examples are in [data.json](data.json).
+The examples are in [data.json](data.json).
 
 The programs only cover small cases. That the theorems hold in general rests on the proofs, which do not use them.
 
