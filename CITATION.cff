@@ -7,6 +7,7 @@ authors:
     given-names: Dylan
 version: 1.0.0
 date-released: 2026-12-24
+url: "https://hexagonmath.org/2612.10696"
 license: MIT
 abstract: >-
   Cyman, Henning and Topp asked in 2019 whether the accurate domination number of a P-corona of a graph G can

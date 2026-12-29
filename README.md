@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.10696](https://hexagonmath.org/2612.10696).
 
 In 2019 J. Cyman, M. A. Henning and J. Topp asked whether a certain difference that belongs to graphs is always at
 most some fixed number [1]. The paper in this repository, [paper.tex](paper.tex), shows that it is not. The examples
